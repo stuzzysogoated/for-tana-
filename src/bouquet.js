@@ -30,10 +30,16 @@ export function build(){
     for(let i=0;i<cnt;i++){const a=i/cnt*6.283;add(c.clone().addScaledVector(u,Math.cos(a)*r).addScaledVector(w,Math.sin(a)*r),c.clone(),ch,C(cn),dl+i*.02,sz,2.4,-2)}};
   const frame=(c,n)=>{const q=new THREE.Quaternion().setFromUnitVectors(Y,n);return(x,y,z)=>new V(x,y,z).applyQuaternion(q).add(c)};
 
-  const rose=(c,n,Rr,open,cn,base,id)=>{const W=frame(c,n),N=Math.floor(260*Rr*Rr+90),rot=rnd(0,6.28),yh=Rr*(.4+.5*(1-open));
-    for(let i=0;i<N;i++){const t=(i+.5)/N,a=t*34.5+rot,r=Rr*t**.8,y=yh*(1-t)**1.2+Rr*.12*t**4-.05*Rr,cs=Math.cos(a);
-      const ch=t<.12?'@':t<.35?pick(['@','O','@']):t<.8?(cs>0?pick([')',')','~']):pick(['(','(','~'])):pick(['~','*',cs>0?')':'(']);
-      add(W(r*cs,y,r*Math.sin(a)),c.clone(),ch,C(cn),base+t*1.3,t<.35?1.05:.95,.5,id);}};
+  const rose=(c,n,Rr,open,cn,base,id)=>{const W=frame(c,n),NP=[3,3,4,5,5,6],rot=rnd(0,6.28);
+    for(let i=0;i<14;i++){const t=i/14,a=t*12.5+rot,r=Rr*.11*t;add(W(r*Math.cos(a),Rr*.98,r*Math.sin(a)),c.clone(),'@',C(cn).offsetHSL(0,0,-.12),base+.1,1.1,.4,id)}
+    for(let l=0;l<6;l++){const k=NP[l],span=6.283/k*1.22,Rl=Rr*(.2+.16*l)*(1+open*.35*l/5),Hl=Rr*(.95-.1*l-.08*open*l),rows=l<3?2:3,cols=Math.max(3,Math.round(Rl*span/.13)),off=rot+l*1.1;
+      for(let p=0;p<k;p++){const ac=off+p*6.283/k;
+        for(let r=0;r<rows;r++){const s=r/(rows-1);
+          for(let j=0;j<cols;j++){const w=j/(cols-1)*2-1,a=ac+w*span/2,rim=r===0,
+            rad=Rl*(1-.42*s)+(rim?Rr*.06*l/5:0),y=Hl*(1-s*.8)+(rim?Rr*.07*(1-w*w)-Rr*.03*l/5:0),
+            ch=j===0?'(':j===cols-1?')':rim?pick(['~','~','*']):pick(['@','O','@','o']);
+            add(W(rad*Math.cos(a),y,rad*Math.sin(a)),c.clone(),ch,C(cn).offsetHSL(0,0,-.1+l*.03+(rim?.07:0)),base+l*.28+s*.2,l<2?1.05:.95,.5,id)}}}}};
+  
   const peony=(c,n,Rr,cn,base,id)=>{const W=frame(c,n),N=Math.floor(330*Rr*Rr+120),M=26,cl=[...Array(M)].map(()=>[Rr*Math.sqrt(R()),rnd(0,6.283)]);
     for(let i=0;i<N;i++){const[rm,am]=cl[i%M],a=am+rnd(-.5,.5);let r=Math.min(Rr*1.08,Math.max(0,rm+rnd(-.2,.2)*Rr));r*=.88+.12*Math.sin(a*7+rm*6);
       const f=r/Rr,y=Rr*.55*(1-f**1.6)+Rr*.07*Math.sin(a*5+r*9),ch=f<.1?pick(['*','◎']):f<.7?pick(['@','O','o','8','&','@']):pick(['(',')','~','*','o']);
